@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Asaa ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #91465f;
+
+    /* BACKGROUND JELLYFISH PINK */
+    background-color: #ffc9dc;
+    background-image: url("background.webp");
+    background-repeat: repeat;
+    background-position: center top;
+    background-size: 380px auto;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+/* LAPISAN HALAMAN */
+
+.container {
+    width: 92%;
+    max-width: 720px;
+    margin: auto;
+    padding: 45px 0;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(5px);
+    border-radius: 28px;
+    box-shadow: 0 8px 30px rgba(192,90,130,.15);
+}
+
+.main-heart {
+    font-size: 65px;
+    animation: beat 1.3s infinite;
+}
+
+.hero h1 {
+    color: #d85d8b;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.hero p {
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* TOMBOL */
+
+.btn {
+    border: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+    background: #e879a2;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #d65b87;
+    transform: translateY(-3px);
+}
+
+/* KARTU */
+
+.card {
+    background: rgba(255,255,255,.90);
+    backdrop-filter: blur(5px);
+    padding: 28px 24px;
+    border-radius: 23px;
+    margin-top: 28px;
+    box-shadow: 0 7px 25px rgba(192,90,130,.18);
+}
+
+.section-title {
+    text-align: center;
+    color: #d85d8b;
+    font-size: 25px;
+    margin: 48px 0 12px;
+}
+
+.description {
+    text-align: center;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* SURAT */
+
+#surat {
+    display: none;
+    line-height: 1.9;
+    text-align: left;
+    animation: muncul .8s ease;
+}
+
+#surat h2 {
+    text-align: center;
+    color: #d85d8b;
+    margin-bottom: 20px;
+}
+
+#surat p {
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.signature {
+    text-align: center;
+    font-weight: bold;
+    color: #d85d8b;
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+/* MUSIK */
+
+.music-card {
+    text-align: center;
+}
+
+.music-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+    animation: beat 2s infinite;
+}
+
+.music-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.music-buttons .btn {
+    margin-top: 15px;
+}
+
+/* GALERI FOTO */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.photo {
+    background: white;
+    padding: 9px 9px 15px;
+    border-radius: 9px;
+    box-shadow: 0 5px 15px rgba(160,80,110,.2);
+    transform: rotate(-2deg);
+    transition: .3s;
+}
+
+.photo:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+
+.photo img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.photo p {
+    text-align: center;
+    font-size: 13px;
+    color: #d05c85;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* FOTO BESAR */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: rgba(50,20,35,.88);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 8px solid white;
+    border-radius: 12px;
+}
+
+.lightbox span {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* PENUTUP */
+
+.final-card {
+    text-align: center;
+    line-height: 1.9;
+}
+
+.final-card h2 {
+    color: #d85d8b;
+    margin: 20px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #a44e71;
+    font-size: 13px;
+    background: rgba(255,255,255,.65);
+}
+
+/* ANIMASI */
+
+@keyframes beat {
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.floating {
+    position: fixed;
+    top: -30px;
+    z-index: 50;
+    pointer-events: none;
+    animation: jatuh 6s linear forwards;
+}
+
+@keyframes jatuh {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media(max-width:480px) {
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .container {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    .gallery {
+        gap: 12px;
+    }
+
+    .photo img {
+        height: 165px;
+    }
+
+    .card {
+        padding: 23px 18px;
+    }
+
+    #surat p {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PEMBUKA -->
+
+    <section class="hero">
+
+        <div class="main-heart">💗</div>
+
+        <h1>Hai, Asaa!</h1>
+
+        <p>
+            Helloww kesayangannya Abel!
+            <br>
+            Ada sesuatu yang Abel buat khusus buat kamu.
+            <br>
+            Semoga kamu suka yaaa.
+        </p>
+
+        <button class="btn" onclick="bukaSurat()">
+            Buka Surat Dari Abel 💌
+        </button>
+
+    </section>
+
+    <!-- MUSIK -->
+
+    <section class="card music-card">
+
+        <div class="music-icon">🎵</div>
+
+        <h2 style="color:#d85d8b">
+            A Song For You
+        </h2>
+
+        <p class="description">
+            Ada lagu yang ingin Abel putarkan
+            sambil kamu membaca surat ini.
+        </p>
+
+        <audio id="musik" loop>
+            <source src="lagu.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="music-buttons">
+
+            <button class="btn" onclick="putarMusik()">
+                ▶ Putar Musik
+            </button>
+
+            <button class="btn" onclick="jedaMusik()">
+                ⏸ Jeda Musik
+            </button>
+
+        </div>
+
+        <p id="statusMusik"
+           style="font-size:12px;margin-top:12px;color:#c36c8e">
+            Musik belum diputar ❤️
+        </p>
+
+    </section>
+
+    <!-- SURAT -->
+
+    <section class="card" id="surat">
+
+        <h2>Untuk Asaa, ❤️</h2>
+
+        <p>
+        Asaa, abel cuma mau berhenti sebentar dan ngomong
+        dari hati abel sejujurnya, Kadang kalau Abel lihat
+        kamu lagi diem, nyender, atau mikirin banyak hal,
+        rasanya pengen banget narik kamu ke pelukan abel
+        terus bilang: "udah asaa, nggak usah pura-pura kuat."
+        abel tau kamu mungkin susah untuk cerita online hihi
+        tapi coba aja duluu abel pasti beribu ribu persen
+        mengerti tentang kamu
+        </p>
+
+        <p>
+        abel bangga banget sama kamu asaa. Seriuss
+        Nggak cuma pas kamu lagi di atas atau berhasil
+        dan pas semua urusan beres, tapi justru abel selalu
+        bangga di hari-hari yang bikin kamu rasanya pengen
+        ngilang sebentar. abel tahu kamu tuh sering banget
+        nahan sendiri—nahan capek, nahan kesel, nahan
+        overthinking biar orang lain tetap ngerasa aman.
+        Padahal kamu juga berhak banget buat ngerasa berat.
+        </p>
+
+        <p>
+        Kalau hari ini kamu cuma bisa ngelakuin setengahnya,
+        ya nggak apa-apa. Kalau kamu mau nangis gara-gara
+        hal kecil yang ketumpuk, juga nggak apa-apa.
+        Di mata abel, kamu nggak pernah jadi kurang hebat
+        cuma karena lagi kehabisan baterai. Justru cara kamu
+        tetap jalan pelan-pelan tuh yang bikin abel makin
+        sayang dan makin kagum sama kamuu.
+        </p>
+
+        <p>
+        Setiap kali kamu pulang bawa lelah, Abel pengen
+        kamu tahu kalau di sini ada abel yang beneran peduli.
+        Nggak perlu mikir dulu mau ngomong apa, nggak usah
+        nyusun kalimat biar kelihatan baik-baik aja.
+        Mau cerita panjang lebar, mau ngomel, atau cuma
+        diem sambil dengerin lagu abel di sini.
+        Selama kamu masih ada, Abel bakal selalu jadi orang
+        yang paling bangga sama kamu, dan yang paling
+        nemenin kamu dimanapun di posisi apapun dan
+        di perjalanan apapun.
+        </p>
+
+        <div class="signature">
+            With Love,
+            <br>
+            Abel ❤️
+        </div>
+
+    </section>
+
+    <!-- GALERI FOTO -->
+
+    <h2 class="section-title">
+        Foto-Foto MasyaAllah 📸
+    </h2>
+
+    <p class="description">
+        MasyaAllah, cantik banget ciptaan Tuhan
+        yang satu ini. ❤️
+        <br>
+        Abel nggak pernah bosan melihatnya.
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="foto1.jpeg"
+                 alt="Foto Asaa 1"
+                 onclick="lihatFoto(this.src)">
+            <p>MasyaAllah, cantiknyaa ❤️</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto2.jpeg"
+                 alt="Foto Asaa 2"
+                 onclick="lihatFoto(this.src)">
+            <p>Bidadari kesayangan Abel 🥺</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto3.jpeg"
+                 alt="Foto Asaa 3"
+                 onclick="lihatFoto(this.src)">
+            <p>Jangan bosan jadi cantik yaa 💗</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto4.jpeg"
+                 alt="Foto Asaa 4"
+                 onclick="lihatFoto(this.src)">
+            <p>My favorite person ❤️</p>
+        </div>
+
+    </div>
+
+    <!-- FOTO POPUP -->
+
+    <div class="lightbox" id="lightbox"
+         onclick="tutupFoto()">
+
+        <span>&times;</span>
+        <img id="fotoBesar" src="" alt="Foto Asaa">
+
+    </div>
+
+    <!-- PENUTUP -->
+
+    <h2 class="section-title">
+        One Last Thing... 💌
+    </h2>
+
+    <section class="card final-card">
+
+        <div style="font-size:50px">🪼💗</div>
+
+        <h2>Asaa, jangan lupa bahagia yaaa!</h2>
+
+        <p>
+            Jangan terlalu keras sama diri sendiri.
+            Kamu nggak harus selalu kuat.
+            Kalau capek, istirahat.
+            Kalau sedih, cerita.
+            Kalau ingin menangis, nggak apa-apa.
+        </p>
+
+        <p style="margin-top:15px">
+            Karena buat Abel, kamu tetap berharga
+            dalam keadaan apa pun.
+        </p>
+
+        <h2>Abel sayang Asaa! ❤️</h2>
+
+        <button class="btn"
+                onclick="alert('Siniii, Abel peluk erat-erat! 🤗❤️')">
+            Peluk Abel 🤗
+        </button>
+
+    </section>
+
+</div>
+
+<footer>
+    Made with love by Abel alfarel for Asaa
+    <br>
+     ❤️
+</footer>
+
+<script>
+
+// BUKA SURAT
+
+function bukaSurat() {
+
+    const surat = document.getElementById("surat");
+
+    surat.style.display = "block";
+
+    surat.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+// MUSIK
+
+function putarMusik() {
+
+    const musik = document.getElementById("musik");
+
+    musik.play().then(() => {
+
+        document.getElementById("statusMusik").innerText =
+            "Musik sedang diputar untuk Asaa 🎵❤️";
+
+    }).catch(() => {
+
+        alert("Pastikan file lagu.mp3 sudah ada di folder website ya!");
+
+    });
+
+}
+
+function jedaMusik() {
+
+    const musik = document.getElementById("musik");
+
+    musik.pause();
+
+    document.getElementById("statusMusik").innerText =
+        "Musik dijeda dulu ya ❤️";
+
+}
+
+// FOTO POPUP
+
+function lihatFoto(src) {
+
+    document.getElementById("fotoBesar").src = src;
+
+    document.getElementById("lightbox").style.display = "flex";
+
+}
+
+function tutupFoto() {
+
+    document.getElementById("lightbox").style.display = "none";
+
+}
+
+// HATI BERJATUHAN
+
+function buatHati() {
+
+    const hati = document.createElement("div");
+
+    hati.className = "floating";
+
+    const pilihan = ["❤️","💕","💗","🪼","✨"];
+
+    hati.innerHTML =
+        pilihan[Math.floor(Math.random() * pilihan.length)];
+
+    hati.style.left = Math.random() * 100 + "vw";
+
+    hati.style.fontSize =
+        (15 + Math.random() * 18) + "px";
+
+    document.body.appendChild(hati);
+
+    setTimeout(() => {
+        hati.remove();
+    }, 6000);
+
+}
+
+setInterval(buatHati, 1200);
+
+</script>
+
+</body>
+</html>
